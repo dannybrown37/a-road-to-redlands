@@ -1,0 +1,62 @@
+---
+import { book } from '../content/book';
+---
+
+<header>
+  <nav aria-label="Main">
+    <a class="byline" href="#author">
+      {book.author}
+    </a>
+    <ul>
+      <li class="wide">
+        <a href="#excerpt">Excerpt</a>
+      </li>
+      <li class="wide">
+        <a href="#praise">Praise</a>
+      </li>
+      <li>
+        <a href="#buy">Buy the book</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 2;
+  }
+
+  nav,
+  ul {
+    display: flex;
+  }
+
+  nav {
+    align-items: center;
+    justify-content: space-between;
+    height: var(--nav-height);
+    padding-inline: var(--gutter);
+  }
+
+  ul {
+    gap: var(--space-5);
+  }
+
+  a {
+    display: inline-block;
+    padding-block: var(--space-2);
+    text-decoration-color: transparent;
+  }
+
+  a:hover {
+    text-decoration-color: currentcolor;
+  }
+
+  @media (max-width: 50rem) {
+    .wide {
+      display: none;
+    }
+  }
+</style>

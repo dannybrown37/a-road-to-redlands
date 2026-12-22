@@ -1,0 +1,22 @@
+---
+import { book, title } from '../content/book';
+---
+
+<footer>
+  <p>{title}</p>
+  <p>
+    © {new Date().getFullYear()} {book.author}
+  </p>
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    justify-content: space-between;
+    padding: var(--space-4) var(--gutter);
+    background: #251a29;
+    color: var(--blossom);
+  }
+</style>

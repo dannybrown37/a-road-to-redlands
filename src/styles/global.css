@@ -1,0 +1,144 @@
+:root {
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --space-7: 6.5rem;
+  --space-8: 10.5rem;
+
+  /* The page runs through one evening: each section is a later sky. */
+  --sun: #f0a43c;
+  --dust: #f8e2c2;
+  --afterglow: #f1bf98;
+  --ember: #b03417;
+  --mulberry: #571a2c;
+  --night: #1d1425;
+
+  --ink: #35141a;
+  --blossom: #ffedd0;
+  --peel: #f7a52f;
+
+  --gutter: max(clamp(1.25rem, 5vw, 5rem), (100vw - 100rem) / 2);
+  --nav-height: 4.75rem;
+  --section: clamp(var(--space-7), 13vw, 12rem);
+  --measure: 34rem;
+
+  --size-body: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --size-large: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+  --size-heading: clamp(2.5rem, 1.6rem + 4vw, 5.25rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--night);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--size-body);
+  font-family: var(--font-text);
+  font-optical-sizing: auto;
+  line-height: 1.55;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+p,
+ul,
+blockquote,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2 {
+  font-weight: 400;
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid currentcolor;
+  outline-offset: 4px;
+}
+
+main:focus {
+  outline: none;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--peel);
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 10;
+  padding: var(--space-2) var(--space-3);
+  background: var(--ink);
+  color: var(--blossom);
+}
+
+.skip-link:focus-visible {
+  outline-color: var(--ink);
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+}
+
+/* The grove as a tone on --sun, behind the hero and the share card. */
+.dusk-tones {
+  --ridge: #eb9a34;
+  --ridge-shade: #e5902c;
+  --foothill: #e2892a;
+  --ground: #e9962f;
+  --road: #f0a43c;
+  --rut: #e9962f;
+  --tree-shadow: #e08828;
+  --crown: #dd8426;
+  --crown-light: #e18a2a;
+  --fruit: #e9962f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,71 @@
+---
+/* The share card. Served by `astro dev` only; `just og` photographs it into public/og.jpg. */
+import type { GetStaticPaths } from 'astro';
+import Cover from '../components/Cover.astro';
+import Grove from '../components/Grove.astro';
+import { book } from '../content/book';
+import Base from '../layouts/Base.astro';
+
+export const getStaticPaths = (() =>
+  import.meta.env.DEV ? [{ params: { preview: 'og' } }] : []) satisfies GetStaticPaths;
+---
+
+<Base title="Share card" index={false}>
+  <main id="main" class="card">
+    <h1>
+      {book.titleLines[0]}
+      <br />
+      {book.titleLines[1]}
+    </h1>
+    <p>{book.author}</p>
+    <div class="jacket">
+      <svg class="backdrop dusk-tones" viewBox="0 0 400 600" aria-hidden="true">
+        <Grove nearest={0.42} reach={1200} />
+      </svg>
+      <Cover />
+    </div>
+  </main>
+</Base>
+
+<style>
+  .card {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: var(--sun);
+  }
+
+  h1,
+  p {
+    position: absolute;
+    left: 60px;
+    z-index: 1;
+  }
+
+  h1 {
+    bottom: 294px;
+    font-size: 164px;
+    line-height: 0.84;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+  }
+
+  p {
+    top: 372px;
+    font-size: 40px;
+  }
+
+  .jacket {
+    position: absolute;
+    top: 48px;
+    right: 60px;
+    width: 356px;
+  }
+
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+</style>

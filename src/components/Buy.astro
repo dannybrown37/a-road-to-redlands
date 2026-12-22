@@ -1,0 +1,87 @@
+---
+import { book } from '../content/book';
+import NightScene from './NightScene.astro';
+---
+
+<section id="buy" class="buy" aria-labelledby="buy-heading">
+  <div class="offer">
+    <div>
+      <h2 id="buy-heading">Where to buy</h2>
+      <p>{book.buyIntro}</p>
+    </div>
+    <ul>
+      {book.buyLinks.map(({ label, note, href }) => (
+        <li>
+          <a href={href}>
+            <span class="shop">{label}</span>
+            <span class="note">{note}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <NightScene />
+</section>
+
+<style>
+  .buy {
+    background: var(--night);
+    color: var(--blossom);
+  }
+
+  .offer {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-5);
+    padding: var(--section) var(--gutter) var(--space-6);
+  }
+
+  h2 {
+    font-size: var(--size-heading);
+    line-height: 1;
+  }
+
+  p {
+    max-width: 22em;
+    margin-top: var(--space-4);
+  }
+
+  li {
+    border-bottom: 1px solid rgb(255 237 208 / 0.3);
+  }
+
+  li:first-child {
+    border-top: 1px solid rgb(255 237 208 / 0.3);
+  }
+
+  a {
+    display: flex;
+    gap: var(--space-3);
+    align-items: baseline;
+    justify-content: space-between;
+    padding-block: var(--space-4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  a:hover {
+    color: var(--peel);
+  }
+
+  .shop {
+    font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.5rem);
+    font-family: var(--font-display);
+    line-height: 1.1;
+  }
+
+  .note {
+    flex-shrink: 0;
+    font-style: italic;
+  }
+
+  @media (max-width: 50rem) {
+    .offer {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

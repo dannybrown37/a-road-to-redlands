@@ -1,0 +1,5 @@
+dist/
+.astro/
+.lighthouse/
+package-lock.json
+public/favicon.svg

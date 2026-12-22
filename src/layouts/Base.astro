@@ -1,0 +1,61 @@
+---
+import { Font } from 'astro:assets';
+import { book, title as bookTitle } from '../content/book';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  index?: boolean;
+}
+
+const { title, description = book.description, index = true } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const shareImage = new URL('/og.jpg', Astro.site).href;
+const shareAlt = `${bookTitle} by ${book.author}, beside its cover: a road running between orange groves to a low sun`;
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Book',
+  name: bookTitle,
+  author: { '@type': 'Person', name: book.author },
+  url: canonical,
+}).replaceAll('<', '\\u003c');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f0a43c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {index ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
+    <meta property="og:type" content={index ? 'book' : 'website'} />
+    <meta property="og:site_name" content={bookTitle} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={shareAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={shareAlt} />
+    {index && <script is:inline type="application/ld+json" set:html={structuredData} />}
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-text" preload={[{ style: 'normal' }]} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <slot />
+  </body>
+</html>

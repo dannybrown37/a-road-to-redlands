@@ -1,0 +1,46 @@
+---
+import Footer from '../components/Footer.astro';
+import NightScene from '../components/NightScene.astro';
+import { title } from '../content/book';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title={`Page not found | ${title}`} index={false}>
+  <main id="main" tabindex="-1">
+    <div class="message">
+      <h1>Wrong turn</h1>
+      <p>
+        There is no page at this address.
+        <br />
+        <a href="/">Go back to the book</a>
+      </p>
+    </div>
+    <NightScene />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  main {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: calc(100svh - 5rem);
+    background: var(--night);
+    color: var(--blossom);
+  }
+
+  .message {
+    padding: var(--space-6) var(--gutter);
+  }
+
+  h1 {
+    font-size: clamp(3.5rem, 14vw, 15rem);
+    line-height: 1;
+  }
+
+  p {
+    margin-top: var(--space-5);
+    font-size: var(--size-large);
+  }
+</style>
