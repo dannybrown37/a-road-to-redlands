@@ -4,6 +4,7 @@ import { book } from './src/content/book';
 
 export default defineConfig({
   site: book.siteUrl,
+  base: '/a-road-to-redlands',
   integrations: [sitemap()],
   build: { inlineStylesheets: 'always' },
   devToolbar: { enabled: false },

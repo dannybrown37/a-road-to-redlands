@@ -34,7 +34,7 @@ export interface Book {
 }
 
 export const book: Book = {
-  siteUrl: 'https://example.com', // PLACEHOLDER: final domain, no trailing slash
+  siteUrl: 'https://dannybrown37.github.io', // PLACEHOLDER: final domain, no trailing slash
 
   titleLines: ['A Road to', 'Redlands'],
   author: 'Author Name', // PLACEHOLDER
