@@ -1,11 +1,11 @@
 ---
+import About from '../components/About.astro';
 import Author from '../components/Author.astro';
-import Blurb from '../components/Blurb.astro';
 import Buy from '../components/Buy.astro';
-import Excerpt from '../components/Excerpt.astro';
+import Connections from '../components/Connections.astro';
 import Footer from '../components/Footer.astro';
 import Hero from '../components/Hero.astro';
-import Praise from '../components/Praise.astro';
+import Passage from '../components/Passage.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { book, title } from '../content/book';
 import Base from '../layouts/Base.astro';
@@ -15,9 +15,9 @@ import Base from '../layouts/Base.astro';
   <SiteHeader />
   <main id="main" tabindex="-1">
     <Hero />
-    <Blurb />
-    <Excerpt />
-    <Praise />
+    <About />
+    <Connections />
+    <Passage />
     <Author />
     <Buy />
   </main>

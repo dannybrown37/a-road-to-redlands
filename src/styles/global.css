@@ -6,28 +6,27 @@
   --space-5: 2.5rem;
   --space-6: 4rem;
   --space-7: 6.5rem;
-  --space-8: 10.5rem;
 
-  /* The page runs through one evening: each section is a later sky. */
-  --sun: #f0a43c;
-  --dust: #f8e2c2;
-  --afterglow: #f1bf98;
-  --ember: #b03417;
-  --mulberry: #571a2c;
-  --night: #1d1425;
+  /* From the cover: its night navy, its floodlights, its red. */
+  --ink: #0a1230;
+  --paper: #f3f6fb;
+  --red: #c4121d;
+  --muted: #4d5876;
+  --rule: #b6c0d4;
 
-  --ink: #35141a;
-  --blossom: #ffedd0;
-  --peel: #f7a52f;
+  /* The same roles on the navy. */
+  --hot: #ff4a4d;
+  --wire: #62719f;
+  --soft-on-ink: #cfd7ea;
+  --muted-on-ink: #a3afce;
 
-  --gutter: max(clamp(1.25rem, 5vw, 5rem), (100vw - 100rem) / 2);
-  --nav-height: 4.75rem;
-  --section: clamp(var(--space-7), 13vw, 12rem);
-  --measure: 34rem;
+  --gutter: max(clamp(1.25rem, 5vw, 5rem), (100vw - 90rem) / 2);
+  --section: clamp(var(--space-6), 9vw, 8.5rem);
+  --measure: 35rem;
 
-  --size-body: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
-  --size-large: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
-  --size-heading: clamp(2.5rem, 1.6rem + 4vw, 5.25rem);
+  --size-body: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+  --size-agate: 1.0625rem;
+  --size-heading: clamp(2.75rem, 1.6rem + 4.4vw, 5.5rem);
 }
 
 *,
@@ -37,28 +36,30 @@
 }
 
 html {
-  background: var(--night);
+  background: var(--ink);
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
 body {
-  position: relative;
   margin: 0;
+  background: var(--paper);
   color: var(--ink);
   font-size: var(--size-body);
   font-family: var(--font-text);
   font-optical-sizing: auto;
   line-height: 1.55;
   font-kerning: normal;
-  text-rendering: optimizeLegibility;
 }
 
 h1,
 h2,
 p,
 ul,
+ol,
+dl,
+dd,
 blockquote,
 figure {
   margin: 0;
@@ -67,9 +68,10 @@ figure {
 
 h1,
 h2 {
-  font-weight: 400;
+  font-weight: 800;
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
+  line-height: 0.96;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
@@ -77,18 +79,61 @@ p {
   text-wrap: pretty;
 }
 
-ul {
+ul,
+ol {
   list-style: none;
 }
 
 a {
   color: inherit;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
+  text-underline-offset: 0.2em;
 }
 
 a:hover {
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 3px;
+}
+
+/* The display face is drawn for headlines; small text needs its letters let out. */
+nav,
+footer,
+dl,
+figcaption,
+.agate {
+  letter-spacing: 0.015em;
+}
+
+/* Agate tables: the career line and the book details. */
+dl div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  padding-block: var(--space-2);
+  border-top: 1px solid var(--rule);
+  font: 500 1.125rem / 1.3 var(--font-display);
+}
+
+dl div:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+dd {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.button {
+  display: inline-block;
+  padding: var(--space-3) var(--space-4);
+  background: var(--red);
+  color: var(--paper);
+  font: 700 1.375rem / 1.1 var(--font-display);
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.button:hover {
+  background: var(--ink);
 }
 
 :focus-visible {
@@ -96,13 +141,17 @@ a:hover {
   outline-offset: 4px;
 }
 
+.button:focus-visible {
+  outline-color: var(--focus, var(--ink));
+}
+
 main:focus {
   outline: none;
 }
 
 ::selection {
-  background: var(--ink);
-  color: var(--peel);
+  background: var(--red);
+  color: var(--paper);
 }
 
 .skip-link {
@@ -112,29 +161,15 @@ main:focus {
   z-index: 10;
   padding: var(--space-2) var(--space-3);
   background: var(--ink);
-  color: var(--blossom);
+  color: var(--paper);
 }
 
 .skip-link:focus-visible {
-  outline-color: var(--ink);
+  outline-color: var(--red);
 }
 
 .skip-link:not(:focus) {
   clip-path: inset(50%);
-}
-
-/* The grove as a tone on --sun, behind the hero and the share card. */
-.dusk-tones {
-  --ridge: #eb9a34;
-  --ridge-shade: #e5902c;
-  --foothill: #e2892a;
-  --ground: #e9962f;
-  --road: #f0a43c;
-  --rut: #e9962f;
-  --tree-shadow: #e08828;
-  --crown: #dd8426;
-  --crown-light: #e18a2a;
-  --fruit: #e9962f;
 }
 
 @media (prefers-reduced-motion: reduce) {

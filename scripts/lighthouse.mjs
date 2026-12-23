@@ -19,7 +19,7 @@ try {
     const results = [];
     for (let run = 0; run < RUNS; run++) {
       const page = await browser.newPage();
-      const result = await lighthouse(server.url, { output: 'html' }, config, page);
+      const result = await lighthouse(`${server.url}/`, { output: 'html' }, config, page);
       if (!result) throw new Error(`Lighthouse returned nothing for ${name}`);
       results.push(result);
       await page.close();

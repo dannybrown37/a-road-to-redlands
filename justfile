@@ -15,7 +15,7 @@ dev:
 build:
     npm run build
 
-# Formatting, lint and types
+# Formatting, lint, types and unit tests
 check:
     npm run check
 
@@ -31,6 +31,6 @@ screenshots: build
 og:
     npm run og
 
-# Content still waiting for the real thing
-placeholders:
-    @grep -n '// PLACEHOLDER' src/content/book.ts || echo 'None left.'
+# Unit tests only
+test:
+    npm test

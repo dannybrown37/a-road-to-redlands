@@ -1,27 +1,35 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import { book } from '../content/book';
-import OrangeBranch from './OrangeBranch.astro';
 ---
 
 <section id="author" class="author" aria-labelledby="author-heading">
-  <div class="plate">
-    {book.portrait ? (
-      <Image
-        src={book.portrait}
-        alt={`Portrait of ${book.author}`}
-        widths={[400, 640, 960]}
-        sizes="(max-width: 800px) 90vw, 36vw"
-      />
-    ) : (
-      <OrangeBranch />
-    )}
-  </div>
+  <figure>
+    <Picture
+      src={book.portrait}
+      alt={book.portraitAlt}
+      formats={['avif', 'webp']}
+      widths={[320, 480, 651]}
+      sizes="(max-width: 52rem) 90vw, 27vw"
+    />
+    <figcaption>{book.portraitCredit}</figcaption>
+  </figure>
   <div class="bio">
     <h2 id="author-heading">{book.author}</h2>
-    {book.bio.map((text) => (
+    {book.bio.paragraphs.map((text) => (
       <p>{text}</p>
     ))}
+    <dl>
+      {book.bio.career.map(({ label, value }) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+    <a class="agate" href={book.bio.url}>
+      More about the author on his blog
+    </a>
   </div>
 </section>
 
@@ -29,34 +37,35 @@ import OrangeBranch from './OrangeBranch.astro';
   .author {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
-    column-gap: var(--space-4);
-    background: var(--mulberry);
-    color: var(--blossom);
+    gap: var(--space-5) var(--space-4);
+    margin-inline: var(--gutter);
+    padding-block: var(--space-4) var(--section);
+    border-top: 1px solid var(--ink);
   }
 
-  .plate {
-    grid-column: 1 / 6;
-    min-height: 100%;
-    overflow: hidden;
-    background: var(--afterglow);
+  figure {
+    grid-column: 1 / 5;
   }
 
-  .plate :global(img) {
+  figure :global(img) {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+  }
+
+  figcaption {
+    margin-top: var(--space-2);
+    color: var(--muted);
+    font: 500 var(--size-agate) / 1.3 var(--font-display);
   }
 
   .bio {
-    grid-column: 7 / 13;
-    padding: var(--section) var(--gutter) var(--section) 0;
+    grid-column: 6 / 13;
   }
 
   h2 {
-    margin-bottom: var(--space-5);
+    margin-bottom: var(--space-4);
     font-size: var(--size-heading);
-    line-height: 1;
   }
 
   p {
@@ -67,14 +76,24 @@ import OrangeBranch from './OrangeBranch.astro';
     margin-top: 1em;
   }
 
-  @media (max-width: 50rem) {
-    .plate,
+  dl {
+    margin-block: var(--space-5) var(--space-3);
+  }
+
+  a {
+    display: inline-block;
+    padding-block: var(--space-1);
+    font: 600 1.125rem / 1.3 var(--font-display);
+  }
+
+  @media (max-width: 52rem) {
+    figure,
     .bio {
       grid-column: 1 / -1;
     }
 
-    .bio {
-      padding: var(--space-6) var(--gutter) var(--space-7);
+    figure {
+      max-width: 24rem;
     }
   }
 </style>

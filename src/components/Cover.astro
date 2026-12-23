@@ -1,141 +1,30 @@
 ---
-import { Image } from 'astro:assets';
-import { book, title } from '../content/book';
-import Grove from './Grove.astro';
+import { Picture } from 'astro:assets';
+import { book } from '../content/book';
+
+interface Props {
+  sizes: string;
+}
+
+const { sizes } = Astro.props;
 ---
 
-<div class="cover">
-  {book.cover ? (
-    <Image
-      src={book.cover}
-      alt={`Cover of ${title} by ${book.author}`}
-      widths={[320, 480, 840]}
-      sizes="(max-width: 800px) 66vw, 420px"
-      loading="eager"
-      fetchpriority="high"
-    />
-  ) : (
-    <div
-      class="art"
-      role="img"
-      aria-label={`Stand-in cover of ${title}: a straight road between rows of orange trees, running to a low sun behind mountains`}
-    >
-      {/* The sun has its own layer so its rise never repaints the grove. */}
-      <svg class="sun" viewBox="0 0 400 600" aria-hidden="true">
-        <circle cx="200" cy="272" r="62" />
-        <path transform="translate(0 10)" d="M199 201c-1-9 1-15 5-20l4 2c-4 5-5 10-5 18z" />
-        <path transform="translate(0 10)" d="M206 190c8-13 23-17 38-12-7 13-22 19-38 12z" />
-      </svg>
-      <svg viewBox="0 0 400 600" aria-hidden="true">
-        <Grove reach={280} />
-        <text class="cover-title" x="200" y="92">
-          <tspan x="200" class="cover-title-small">
-            {book.titleLines[0]}
-          </tspan>
-          <tspan x="200" dy="75">
-            {book.titleLines[1]}
-          </tspan>
-        </text>
-        <text class="cover-author" x="200" y="42">
-          {book.author}
-        </text>
-      </svg>
-    </div>
-  )}
-</div>
+<Picture
+  src={book.cover}
+  alt={book.coverAlt}
+  formats={['avif', 'webp']}
+  widths={[320, 400, 480, 640, 800, 1000]}
+  sizes={sizes}
+  quality={52}
+  loading="eager"
+  fetchpriority="high"
+  class="cover"
+/>
 
 <style>
   .cover {
-    --sky: #bf3a1a;
-    --ridge: #7a2233;
-    --ridge-shade: #591729;
-    --foothill: #43142a;
-    --ground: #7b5a24;
-    --road: #f3cf96;
-    --rut: #dcab68;
-    --tree-shadow: #46371c;
-    --crown: #1e3a2a;
-    --crown-light: #35583a;
-    --fruit: #f7a52f;
-
-    position: relative;
-    aspect-ratio: 2 / 3;
-    overflow: hidden;
-    border-radius: 2px 4px 4px 2px;
-    box-shadow:
-      0 1px 2px rgb(53 20 26 / 0.4),
-      0 14px 24px -8px rgb(53 20 26 / 0.45),
-      0 44px 60px -24px rgb(53 20 26 / 0.55);
-  }
-
-  .cover::after {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      90deg,
-      rgb(255 235 205 / 0.28) 0 0.6%,
-      transparent 1.2% 2.6%,
-      rgb(53 20 26 / 0.3) 3.4%,
-      transparent 5%
-    );
-    content: '';
-  }
-
-  .cover > :global(*) {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .art {
-    background: var(--sky);
-  }
-
-  .art svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-
-  .sun circle {
-    fill: #f9b545;
-  }
-
-  .sun path {
-    fill: #1e3a2a;
-  }
-
-  text {
-    fill: #ffedd0;
-    font-family: var(--font-display);
-    text-anchor: middle;
-  }
-
-  .cover-title {
-    font-size: 84px;
-    letter-spacing: -0.02em;
-  }
-
-  .cover-title-small {
-    font-size: 40px;
-    letter-spacing: 0;
-  }
-
-  .cover-author {
-    font-size: 21px;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .sun {
-      animation: sunrise 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-  }
-
-  @keyframes sunrise {
-    from {
-      transform: translateY(11%);
-    }
+    height: auto;
   }
 </style>

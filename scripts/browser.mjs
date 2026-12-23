@@ -9,6 +9,9 @@ const CHROME_PATHS = [
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
 ];
 
+// Matches `base` in astro.config.ts.
+const BASE = '/a-road-to-redlands';
+
 export function chromePath() {
   const found = CHROME_PATHS.find((path) => path && existsSync(path));
   if (!found) throw new Error('Chrome not found. Set CHROME_PATH.');
@@ -25,13 +28,13 @@ export function launch(args = []) {
  * @param {number} port
  */
 export async function serve(command, port) {
-  const url = `http://localhost:${port}`;
+  const url = `http://localhost:${port}${BASE}`;
   // --ignore-lock keeps the server in the foreground, so stop() really ends it.
   const args = ['node_modules/astro/bin/astro.mjs', command, '--ignore-lock', '--port', String(port)];
   const server = spawn(process.execPath, args, { stdio: ['ignore', 'ignore', 'inherit'] });
   for (let attempt = 0; attempt < 100; attempt++) {
     if (server.exitCode !== null) throw new Error(`astro ${command} exited early`);
-    const ready = await fetch(url).then(
+    const ready = await fetch(`${url}/`).then(
       (response) => response.ok,
       () => false,
     );

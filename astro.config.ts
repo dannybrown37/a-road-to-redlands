@@ -11,11 +11,17 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.local(),
-      name: 'Gloock',
+      name: 'Bricolage Grotesque Condensed',
       cssVariable: '--font-display',
-      fallbacks: ['Georgia', 'serif'],
+      fallbacks: ['Arial Narrow', 'sans-serif'],
       options: {
-        variants: [{ src: ['./src/assets/fonts/gloock-latin-400-normal.woff2'], weight: 400, style: 'normal' }],
+        variants: [
+          {
+            src: ['./src/assets/fonts/bricolage-grotesque-condensed-latin-wght.woff2'],
+            weight: '400 800',
+            style: 'normal',
+          },
+        ],
       },
     },
     {

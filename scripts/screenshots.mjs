@@ -19,6 +19,15 @@ try {
     await page.setViewport({ width, height });
     await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
     await page.goto(server.url + path, { waitUntil: 'load' });
+    // Lazy images load only near the viewport, which a full-page shot never moves.
+    await page.evaluate(() =>
+      Promise.all(
+        [...document.images].map((image) => {
+          image.loading = 'eager';
+          return image.decode();
+        }),
+      ),
+    );
     await page.screenshot({ path: `${OUT}/${name}.png`, fullPage: true });
     await page.close();
     console.log(`${OUT}/${name}.png`);
