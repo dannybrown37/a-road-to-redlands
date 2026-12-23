@@ -1,46 +1,38 @@
 ---
 import Footer from '../components/Footer.astro';
-import NightScene from '../components/NightScene.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import { title } from '../content/book';
 import Base from '../layouts/Base.astro';
+import { home } from '../lib/home';
 ---
 
 <Base title={`Page not found | ${title}`} index={false}>
+  <SiteHeader />
   <main id="main" tabindex="-1">
-    <div class="message">
-      <h1>Wrong turn</h1>
-      <p>
-        There is no page at this address.
-        <br />
-        <a href={import.meta.env.BASE_URL}>Go back to the book</a>
-      </p>
-    </div>
-    <NightScene />
+    <h1>Out of bounds</h1>
+    <p>There is no page at this address.</p>
+    <a class="button" href={home}>
+      Go back to the book
+    </a>
   </main>
   <Footer />
 </Base>
 
 <style>
   main {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: calc(100svh - 5rem);
-    background: var(--night);
-    color: var(--blossom);
-  }
-
-  .message {
-    padding: var(--space-6) var(--gutter);
+    min-height: calc(100svh - 7.5rem);
+    padding: var(--space-4) var(--gutter) var(--space-7);
   }
 
   h1 {
-    font-size: clamp(3.5rem, 14vw, 15rem);
-    line-height: 1;
+    margin-bottom: var(--space-5);
+    padding-bottom: 0.1em;
+    border-bottom: 6px solid var(--red);
+    font-size: clamp(5rem, 19vw, 20rem);
+    line-height: 0.84;
   }
 
   p {
-    margin-top: var(--space-5);
-    font-size: var(--size-large);
+    margin-bottom: var(--space-4);
   }
 </style>

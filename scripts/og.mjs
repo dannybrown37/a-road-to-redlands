@@ -19,7 +19,7 @@ function ico(png, size) {
 const icon = await readFile('public/favicon.svg');
 await sharp(icon, { density: 400 })
   .resize(180)
-  .flatten({ background: '#b03417' })
+  .flatten({ background: '#0a1230' })
   .png()
   .toFile('public/apple-touch-icon.png');
 await writeFile('public/favicon.ico', ico(await sharp(icon, { density: 200 }).resize(32).png().toBuffer(), 32));

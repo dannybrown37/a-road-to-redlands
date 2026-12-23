@@ -1,0 +1,245 @@
+---
+import { book } from '../content/book';
+import { SIDE, pathFrom, viewBox } from '../lib/bracket';
+
+const { heading, intro, entries } = book.connections;
+if (entries.length !== SIDE * 2) throw new Error(`The bracket needs ${SIDE * 2} connections, not ${entries.length}`);
+const sides = [entries.slice(0, SIDE), entries.slice(SIDE)];
+---
+
+<section id="connections" class="connections" aria-labelledby="connections-heading">
+  <div class="top">
+    <h2 id="connections-heading">{heading}</h2>
+    <p>{intro}</p>
+  </div>
+  <div class="bracket">
+    {sides.map((side) => (
+      <ul>
+        {side.map(({ name, sport, line, story }, row) => (
+          <li>
+            <p class="entry">
+              <a href={story}>{name}</a>
+              <span class="agate">{sport}</span>
+            </p>
+            <p class="line">{line}</p>
+            <svg viewBox={viewBox} preserveAspectRatio="none" aria-hidden="true">
+              <path d={pathFrom(row)} />
+            </svg>
+          </li>
+        ))}
+      </ul>
+    ))}
+    <p class="finish" aria-hidden="true">
+      Redlands
+    </p>
+  </div>
+</section>
+
+<style>
+  .connections {
+    --lane: 1.25rem;
+    padding: var(--section) var(--gutter);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .top {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: var(--space-4);
+    align-items: end;
+    margin-bottom: var(--space-6);
+  }
+
+  h2 {
+    font-size: var(--size-heading);
+  }
+
+  .top p {
+    max-width: 27rem;
+  }
+
+  .entry {
+    display: flex;
+    gap: var(--space-3);
+    align-items: baseline;
+    justify-content: space-between;
+    height: 2.5rem;
+    border-bottom: 2px solid var(--wire);
+    font: 700 1.75rem / 2.375rem var(--font-display);
+    white-space: nowrap;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  /* The whole entry is the target; the link keeps the short name. */
+  li {
+    position: relative;
+  }
+
+  a::before {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    content: '';
+  }
+
+  .entry span {
+    color: var(--muted-on-ink);
+    font-weight: 500;
+    font-size: var(--size-agate);
+  }
+
+  .line {
+    padding-block: var(--space-2) var(--space-4);
+    color: var(--soft-on-ink);
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+
+  path {
+    fill: none;
+    stroke: var(--wire);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+
+  li:hover .entry,
+  li:focus-within .entry {
+    border-color: var(--hot);
+  }
+
+  li:hover a,
+  li:focus-within a {
+    text-decoration: underline;
+    text-decoration-color: var(--hot);
+    text-decoration-thickness: 3px;
+  }
+
+  li:hover path,
+  li:focus-within path {
+    stroke: var(--hot);
+  }
+
+  .finish {
+    color: var(--hot);
+    font: 800 4rem / 1 var(--font-display);
+  }
+
+  @media (min-width: 64.01rem) {
+    .bracket {
+      --lines: clamp(3.5rem, 7vw, 7.5rem);
+      --word: clamp(9.5rem, 17vw, 17rem);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: calc(var(--lines) * 2 + var(--word));
+      position: relative;
+    }
+
+    ul {
+      display: grid;
+      grid-auto-rows: 1fr;
+      position: relative;
+    }
+
+    li {
+      position: static;
+    }
+
+    a::before {
+      content: none;
+    }
+
+    .line {
+      padding-bottom: var(--space-5);
+      text-wrap: balance;
+    }
+
+    /* Row 0 of the drawing sits on the first entry's underline. */
+    svg {
+      position: absolute;
+      top: calc(2.5rem - 1px);
+      left: 100%;
+      width: var(--lines);
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    ul:nth-child(2) svg {
+      right: 100%;
+      left: auto;
+      scale: -1 1;
+    }
+
+    li:hover svg,
+    li:focus-within svg {
+      z-index: 1;
+    }
+
+    .finish {
+      position: absolute;
+      top: calc(2.5rem - 1px + 100% * 3.5 / 8);
+      left: 50%;
+      font-size: calc(var(--word) * 0.29);
+      translate: -50% -54%;
+    }
+  }
+
+  @media (max-width: 64rem) {
+    .bracket {
+      padding-right: var(--lane);
+      background: linear-gradient(var(--wire) 0 0) 100% 2.4rem / 2px 100% no-repeat;
+    }
+
+    svg {
+      display: none;
+    }
+
+    /* Each entry's line runs on to join the road down the right-hand side. */
+    .entry {
+      margin-right: calc(var(--lane) * -1);
+      padding-right: var(--lane);
+    }
+
+    .line {
+      max-width: 34rem;
+    }
+
+    .finish {
+      width: fit-content;
+      margin: var(--space-3) calc(var(--lane) * -1) 0 auto;
+      padding-left: var(--space-3);
+      background: var(--ink);
+      font-size: clamp(4rem, 21vw, 9rem);
+    }
+  }
+
+  @media (max-width: 52rem) {
+    .top {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (min-width: 64.01rem) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      svg {
+        animation: run-in linear both;
+        animation-timeline: view();
+        animation-range: entry 25% cover 50%;
+      }
+    }
+  }
+
+  @keyframes run-in {
+    from {
+      clip-path: inset(-4px 100% -4px 0);
+    }
+
+    to {
+      clip-path: inset(-4px 0 -4px 0);
+    }
+  }
+</style>
