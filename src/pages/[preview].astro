@@ -2,23 +2,25 @@
 /* The share card. Served by `astro dev` only; `just og` photographs it into public/og.jpg. */
 import type { GetStaticPaths } from 'astro';
 import Cover from '../components/Cover.astro';
-import { book } from '../content/book';
 import Base from '../layouts/Base.astro';
+import { AUTHOR, TITLE_LINES, pageContent } from '../lib/site';
 
 export const getStaticPaths = (() =>
   import.meta.env.DEV ? [{ params: { preview: 'og' } }] : []) satisfies GetStaticPaths;
+
+const { coverLine } = await pageContent('book');
 ---
 
 <Base title="Share card" index={false}>
   <main id="main" class="card">
     <div class="words">
       <h1>
-        {book.titleLines[0]}
+        {TITLE_LINES[0]}
         <br />
-        <span>{book.titleLines[1]}</span>
+        <span>{TITLE_LINES[1]}</span>
       </h1>
-      <p>{book.coverLine}</p>
-      <p class="author">{book.author}</p>
+      <p>{coverLine}</p>
+      <p class="author">{AUTHOR}</p>
     </div>
     <div class="jacket">
       <Cover sizes="420px" />

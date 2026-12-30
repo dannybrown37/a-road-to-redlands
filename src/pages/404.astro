@@ -1,12 +1,12 @@
 ---
 import Footer from '../components/Footer.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import { title } from '../content/book';
 import Base from '../layouts/Base.astro';
 import { home } from '../lib/home';
+import { TITLE } from '../lib/site';
 ---
 
-<Base title={`Page not found | ${title}`} index={false}>
+<Base title={`Page not found | ${TITLE}`} index={false}>
   <SiteHeader />
   <main id="main" tabindex="-1">
     <h1>Out of bounds</h1>

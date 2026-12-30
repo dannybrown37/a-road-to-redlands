@@ -1,10 +1,12 @@
 ---
-import { book, title } from '../content/book';
+import { AUTHOR, TITLE, pageContent } from '../lib/site';
+
+const { blogLink } = await pageContent('book');
 ---
 
 <footer>
-  <p>{title}</p>
-  <a href={book.blogUrl}>Obrey Brown’s blog, A Redlands Connection</a>
+  <p>{TITLE}</p>
+  <a href={blogLink}>{AUTHOR}’s blog, A Redlands Connection</a>
 </footer>
 
 <style>

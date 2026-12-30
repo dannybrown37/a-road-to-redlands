@@ -7,11 +7,11 @@ import Footer from '../components/Footer.astro';
 import Hero from '../components/Hero.astro';
 import Passage from '../components/Passage.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import { book, title } from '../content/book';
 import Base from '../layouts/Base.astro';
+import { AUTHOR, TITLE } from '../lib/site';
 ---
 
-<Base title={`${title} by ${book.author}`}>
+<Base title={`${TITLE} by ${AUTHOR}`}>
   <SiteHeader />
   <main id="main" tabindex="-1">
     <Hero />

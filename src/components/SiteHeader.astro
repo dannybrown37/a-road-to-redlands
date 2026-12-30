@@ -1,12 +1,12 @@
 ---
-import { book } from '../content/book';
 import { home } from '../lib/home';
+import { AUTHOR } from '../lib/site';
 ---
 
 <header>
   <nav aria-label="Main">
     <a class="byline" href={home}>
-      {book.author}
+      {AUTHOR}
     </a>
     <ul>
       <li>

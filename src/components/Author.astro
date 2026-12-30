@@ -1,35 +1,41 @@
 ---
 import { Picture } from 'astro:assets';
-import { book } from '../content/book';
+import { AUTHOR, pageContent } from '../lib/site';
+
+const author = await pageContent('author');
 ---
 
 <section id="author" class="author" aria-labelledby="author-heading">
   <figure>
     <Picture
-      src={book.portrait}
-      alt={book.portraitAlt}
+      src={author.portrait}
+      alt={author.portraitAlt}
       formats={['avif', 'webp']}
       widths={[320, 480, 651]}
       sizes="(max-width: 52rem) 90vw, 27vw"
     />
-    <figcaption>{book.portraitCredit}</figcaption>
+    {author.portraitCredit && <figcaption>{author.portraitCredit}</figcaption>}
   </figure>
   <div class="bio">
-    <h2 id="author-heading">{book.author}</h2>
-    {book.bio.paragraphs.map((text) => (
+    <h2 id="author-heading">{AUTHOR}</h2>
+    {author.bio.map((text) => (
       <p>{text}</p>
     ))}
-    <dl>
-      {book.bio.career.map(({ label, value }) => (
-        <div>
-          <dt>{label}</dt>
-          <dd>{value}</dd>
-        </div>
-      ))}
-    </dl>
-    <a class="agate" href={book.bio.url}>
-      More about the author on his blog
-    </a>
+    {author.career.length > 0 && (
+      <dl>
+        {author.career.map(({ year, event }) => (
+          <div>
+            <dt>{year}</dt>
+            <dd>{event}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+    {author.link && (
+      <a class="agate" href={author.link}>
+        More about the author on his blog
+      </a>
+    )}
   </div>
 </section>
 

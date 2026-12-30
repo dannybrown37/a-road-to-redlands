@@ -15,7 +15,7 @@ dev:
 build:
     npm run build
 
-# Formatting, lint, types and unit tests
+# Formatting, lint, types and tests
 check:
     npm run check
 
@@ -27,10 +27,10 @@ lighthouse: build
 screenshots: build
     npm run screenshots
 
-# Redraw the share card and icons after changing the title, author or cover
+# Redraw the share card and icons after changing the title, author, cover line or cover
 og:
     npm run og
 
-# Unit tests only
+# Tests only: units, the editor form, and test builds in a temporary folder
 test:
     npm test

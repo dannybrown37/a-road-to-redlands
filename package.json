@@ -14,7 +14,7 @@
     "lighthouse": "node scripts/lighthouse.mjs",
     "screenshots": "node scripts/screenshots.mjs",
     "og": "node scripts/og.mjs",
-    "test": "node --test \"src/**/*.test.ts\"",
+    "test": "node --test \"src/**/*.test.ts\" \"tests/**/*.test.ts\"",
     "typecheck": "astro check"
   },
   "devDependencies": {
@@ -29,7 +29,8 @@
     "puppeteer-core": "26.3.0",
     "sharp": "0.35.6",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.77.0"
+    "typescript-eslint": "8.77.0",
+    "yaml": "2.9.1"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.8",

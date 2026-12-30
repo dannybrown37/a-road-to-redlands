@@ -1,16 +1,15 @@
 ---
-import { book } from '../content/book';
 import { SIDE, pathFrom, viewBox } from '../lib/bracket';
+import { pageContent } from '../lib/site';
 
-const { heading, intro, entries } = book.connections;
-if (entries.length !== SIDE * 2) throw new Error(`The bracket needs ${SIDE * 2} connections, not ${entries.length}`);
+const { heading, intro, entries } = await pageContent('connections');
 const sides = [entries.slice(0, SIDE), entries.slice(SIDE)];
 ---
 
 <section id="connections" class="connections" aria-labelledby="connections-heading">
   <div class="top">
     <h2 id="connections-heading">{heading}</h2>
-    <p>{intro}</p>
+    {intro && <p>{intro}</p>}
   </div>
   <div class="bracket">
     {sides.map((side) => (
@@ -18,7 +17,7 @@ const sides = [entries.slice(0, SIDE), entries.slice(SIDE)];
         {side.map(({ name, sport, line, story }, row) => (
           <li>
             <p class="entry">
-              <a href={story}>{name}</a>
+              {story ? <a href={story}>{name}</a> : <span>{name}</span>}
               <span class="agate">{sport}</span>
             </p>
             <p class="line">{line}</p>
@@ -86,7 +85,7 @@ const sides = [entries.slice(0, SIDE), entries.slice(SIDE)];
     content: '';
   }
 
-  .entry span {
+  .entry .agate {
     color: var(--muted-on-ink);
     font-weight: 500;
     font-size: var(--size-agate);
@@ -220,6 +219,13 @@ const sides = [entries.slice(0, SIDE), entries.slice(SIDE)];
   @media (max-width: 52rem) {
     .top {
       grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 22rem) {
+    .entry {
+      gap: var(--space-2);
+      font-size: 1.375rem;
     }
   }
 
