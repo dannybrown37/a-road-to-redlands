@@ -1,16 +1,29 @@
 ---
-import { book } from '../content/book';
+import { pageContent } from '../lib/site';
+
+const book = await pageContent('book');
+const details = [
+  { label: 'Format', value: book.format },
+  { label: 'Length', value: `${book.pages} pages` },
+  { label: 'Trim', value: book.size },
+  {
+    label: 'Published',
+    value: book.published.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' }),
+  },
+  { label: 'Publisher', value: book.publisher },
+  { label: 'ISBN-13', value: book.isbn },
+].filter(({ value }) => value);
 ---
 
 <section id="buy" class="buy" aria-labelledby="buy-heading">
   <div>
     <h2 id="buy-heading">Buy the book</h2>
-    <a class="button" href={book.buyUrl}>
+    <a class="button" href={book.buyLink}>
       Buy on Amazon
     </a>
   </div>
   <dl>
-    {book.details.map(({ label, value }) => (
+    {details.map(({ label, value }) => (
       <div>
         <dt>{label}</dt>
         <dd>{value}</dd>

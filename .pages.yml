@@ -1,0 +1,288 @@
+media:
+  - name: images
+    label: Pictures
+    icon: Image01
+    input: src/assets/pictures
+    output: ../../assets/pictures
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 10MB
+
+content:
+  - name: book
+    label: Book and buy link
+    icon: BookOpen01
+    type: file
+    path: src/content/pages/book.yml
+    operations:
+      delete: false
+    fields:
+      - name: coverLine
+        label: Cover line
+        description: The big words beside the cover.
+        type: string
+        required: true
+        options:
+          maxlength: 80
+      - name: description
+        label: Description for search engines
+        description: One sentence. Shown in search results and when someone shares the link, not on the page.
+        type: text
+        required: true
+        options:
+          maxlength: 200
+      - name: cover
+        label: Front cover
+        description: Use a tall picture, at least 1000 pixels wide.
+        type: image
+        required: true
+        options:
+          media: images
+      - name: coverAlt
+        label: Describe the cover
+        description: For readers who cannot see it.
+        type: text
+        required: true
+      - name: buyLink
+        label: Amazon link
+        description: Where the **Buy on Amazon** buttons go.
+        type: string
+        required: true
+        pattern:
+          regex: '^(https?://)?[^\s/@:]+\.[^\s/@:]+(/\S*)?$'
+          message: 'Use a web address, such as www.example.com/story'
+      - name: blogLink
+        label: Blog link
+        description: Shown at the bottom of the page.
+        type: string
+        required: true
+        pattern:
+          regex: '^(https?://)?[^\s/@:]+\.[^\s/@:]+(/\S*)?$'
+          message: 'Use a web address, such as www.example.com/story'
+      - name: format
+        label: Format
+        type: select
+        required: true
+        options:
+          values: [Paperback, Hardcover]
+      - name: pages
+        label: Number of pages
+        type: number
+        required: true
+        options:
+          min: 1
+      - name: size
+        label: Size
+        description: 'Example: 6 x 9 in.'
+        type: string
+      - name: published
+        label: Date published
+        type: date
+        required: true
+      - name: publisher
+        label: Publisher
+        type: string
+      - name: isbn
+        label: ISBN-13
+        type: string
+        required: true
+
+  - name: trivia
+    label: Trivia question
+    icon: HelpCircle
+    type: file
+    path: src/content/pages/trivia.yml
+    operations:
+      delete: false
+    fields:
+      - name: question
+        label: Question
+        type: text
+        required: true
+        options:
+          maxlength: 220
+      - name: answer
+        label: Answer
+        description: Shown upside down, under the question.
+        type: string
+        required: true
+        options:
+          maxlength: 120
+      - name: story
+        label: Link to the story behind the answer
+        description: You can leave this empty.
+        type: string
+        pattern:
+          regex: '^$|^(https?://)?[^\s/@:]+\.[^\s/@:]+(/\S*)?$'
+          message: 'Use a web address, such as www.example.com/story'
+      - name: source
+        label: Where the question comes from
+        description: 'Example: Question from the back cover. You can leave this empty.'
+        type: string
+
+  - name: about
+    label: About the book
+    icon: News01
+    type: file
+    path: src/content/pages/about.yml
+    operations:
+      delete: false
+    fields:
+      - name: heading
+        label: Heading
+        type: string
+        required: true
+        options:
+          maxlength: 120
+      - name: text
+        label: About the book
+        description: Press Enter to start a new paragraph.
+        type: text
+        required: true
+      - name: backCover
+        label: Words from the back cover
+        type: text
+        required: true
+
+  - name: connections
+    label: Connections
+    icon: UserMultiple
+    type: file
+    path: src/content/pages/connections.yml
+    operations:
+      delete: false
+    fields:
+      - name: heading
+        label: Heading
+        type: string
+        required: true
+        options:
+          maxlength: 60
+      - name: intro
+        label: Introduction
+        type: text
+      - name: entries
+        label: The sixteen connections
+        description: There must be exactly 16. To swap one, open it and type over it. The first eight go on the left.
+        type: object
+        list:
+          min: 16
+          max: 16
+          collapsible:
+            collapsed: true
+            summary: '{index}. {name}'
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+            options:
+              maxlength: 20
+          - name: sport
+            label: Sport
+            type: string
+            required: true
+            options:
+              maxlength: 12
+          - name: line
+            label: The connection to Redlands
+            description: One or two short sentences.
+            type: text
+            required: true
+            options:
+              maxlength: 130
+          - name: story
+            label: Link to the blog story
+            description: You can leave this empty.
+            type: string
+            pattern:
+              regex: '^$|^(https?://)?[^\s/@:]+\.[^\s/@:]+(/\S*)?$'
+              message: 'Use a web address, such as www.example.com/story'
+
+  - name: passage
+    label: From the blog
+    icon: QuoteDown
+    type: file
+    path: src/content/pages/passage.yml
+    operations:
+      delete: false
+    fields:
+      - name: quote
+        label: Quote
+        description: Word for word from the blog. The site adds the quote marks.
+        type: text
+        required: true
+        options:
+          maxlength: 160
+      - name: context
+        label: The story around it
+        description: Press Enter to start a new paragraph.
+        type: text
+      - name: story
+        label: Link to the blog story
+        type: string
+        required: true
+        pattern:
+          regex: '^(https?://)?[^\s/@:]+\.[^\s/@:]+(/\S*)?$'
+          message: 'Use a web address, such as www.example.com/story'
+      - name: storyLabel
+        label: Words for that link
+        type: string
+        required: true
+
+  - name: author
+    label: About the author
+    icon: UserCircle
+    type: file
+    path: src/content/pages/author.yml
+    operations:
+      delete: false
+    fields:
+      - name: bio
+        label: About you
+        description: Press Enter to start a new paragraph.
+        type: text
+        required: true
+      - name: portrait
+        label: Your photo
+        type: image
+        required: true
+        options:
+          media: images
+      - name: portraitAlt
+        label: Describe the photo
+        description: For readers who cannot see it.
+        type: text
+        required: true
+      - name: portraitCredit
+        label: Photo credit
+        description: 'Example: Photo: Pat Smith. You can leave this empty.'
+        type: string
+      - name: career
+        label: Dates in your career
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{year}: {event}'
+        fields:
+          - name: year
+            label: Year
+            type: string
+            required: true
+            options:
+              maxlength: 9
+          - name: event
+            label: What happened
+            type: string
+            required: true
+      - name: link
+        label: Link to more about you
+        description: You can leave this empty.
+        type: string
+        pattern:
+          regex: '^$|^(https?://)?[^\s/@:]+\.[^\s/@:]+(/\S*)?$'
+          message: 'Use a web address, such as www.example.com/story'
+
+settings:
+  config: false

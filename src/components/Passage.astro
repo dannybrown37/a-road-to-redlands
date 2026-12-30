@@ -1,18 +1,20 @@
 ---
-import { book } from '../content/book';
+import { pageContent } from '../lib/site';
+
+const passage = await pageContent('passage');
 ---
 
 <section class="passage" aria-labelledby="passage-heading">
   <h2 id="passage-heading">From the blog</h2>
-  <blockquote cite={book.passage.story}>
-    <p>“{book.passage.quote}”</p>
+  <blockquote cite={passage.story}>
+    <p>“{passage.quote}”</p>
   </blockquote>
   <div class="context">
-    {book.passage.context.map((text) => (
+    {passage.context.map((text) => (
       <p>{text}</p>
     ))}
-    <a class="agate" href={book.passage.story}>
-      {book.passage.storyLabel}
+    <a class="agate" href={passage.story}>
+      {passage.storyLabel}
     </a>
   </div>
 </section>

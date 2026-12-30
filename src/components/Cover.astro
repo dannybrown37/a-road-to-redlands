@@ -1,12 +1,13 @@
 ---
 import { Picture } from 'astro:assets';
-import { book } from '../content/book';
+import { pageContent } from '../lib/site';
 
 interface Props {
   sizes: string;
 }
 
 const { sizes } = Astro.props;
+const book = await pageContent('book');
 ---
 
 <Picture

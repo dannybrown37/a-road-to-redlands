@@ -1,11 +1,13 @@
 ---
-import { book } from '../content/book';
+import { pageContent } from '../lib/site';
+
+const about = await pageContent('about');
 ---
 
 <section class="about" aria-labelledby="about-heading">
-  <h2 id="about-heading">{book.about.heading}</h2>
+  <h2 id="about-heading">{about.heading}</h2>
   <div class="copy">
-    {book.about.blurb.map((text) => (
+    {about.text.map((text) => (
       <p>{text}</p>
     ))}
   </div>
@@ -16,7 +18,7 @@ import { book } from '../content/book';
       <li>Palm Springs</li>
     </ol>
     <blockquote>
-      <p>{book.about.backCover}</p>
+      <p>{about.backCover}</p>
     </blockquote>
     <figcaption>From the back cover</figcaption>
   </figure>

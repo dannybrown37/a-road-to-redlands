@@ -1,32 +1,39 @@
 ---
-import { book } from '../content/book';
+import { AUTHOR, TITLE_LINES, pageContent } from '../lib/site';
 import Cover from './Cover.astro';
+
+const book = await pageContent('book');
+const trivia = await pageContent('trivia');
 ---
 
 <div class="hero">
   <h1>
-    <span>{book.titleLines[0]}</span> <span>{book.titleLines[1]}</span>
+    <span>{TITLE_LINES[0]}</span> <span>{TITLE_LINES[1]}</span>
   </h1>
   <div class="front">
     <div class="deck">
       <p class="cover-line">{book.coverLine}</p>
-      <p class="byline">By {book.author}</p>
-      <a class="button" href={book.buyUrl}>
+      <p class="byline">By {AUTHOR}</p>
+      <a class="button" href={book.buyLink}>
         Buy on Amazon
       </a>
-      <p class="format agate">Paperback, {book.pages} pages</p>
+      <p class="format agate">
+        {book.format}, {book.pages} pages
+      </p>
     </div>
     <div class="jacket">
       <Cover sizes="(max-width: 52rem) 90vw, 27rem" />
     </div>
     <section class="trivia" aria-labelledby="trivia-heading">
       <h2 id="trivia-heading">Trivia question</h2>
-      <p class="question">{book.trivia.question}</p>
-      <p class="answer agate">{book.trivia.answer}</p>
-      <a class="agate" href={book.trivia.story}>
-        Read the story behind the answer
-      </a>
-      <p class="source agate">Question from the back cover</p>
+      <p class="question">{trivia.question}</p>
+      <p class="answer agate">{trivia.answer}</p>
+      {trivia.story && (
+        <a class="agate" href={trivia.story}>
+          Read the story behind the answer
+        </a>
+      )}
+      {trivia.source && <p class="source agate">{trivia.source}</p>}
     </section>
   </div>
 </div>

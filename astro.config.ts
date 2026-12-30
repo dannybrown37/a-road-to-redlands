@@ -1,9 +1,8 @@
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
-import { book } from './src/content/book';
 
 export default defineConfig({
-  site: book.siteUrl,
+  site: 'https://dannybrown37.github.io',
   base: '/a-road-to-redlands',
   integrations: [sitemap()],
   build: { inlineStylesheets: 'always' },

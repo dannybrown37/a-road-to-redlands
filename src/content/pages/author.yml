@@ -1,0 +1,21 @@
+bio: |-
+  Obrey Brown came to Redlands in May 1979 to work for the local newspaper, the Daily Facts. Two years later he was its sports editor.
+
+  For the next two decades he wrote a weekly column and covered thousands of high school and college games, with trips out to NASCAR, drag racing and golf. He later wrote for the Riverside Press-Enterprise, the San Bernardino Sun and the Orange County Register.
+portrait: ../../assets/pictures/portrait.jpg
+portraitAlt: Obrey Brown in a white shirt, maroon tie and black-framed glasses, leaning back in a leather armchair. A black dog with a gray muzzle sits in front of the chair.
+portraitCredit: 'Photo: Chet Brown'
+career:
+  - year: '1955'
+    event: Born in Alameda, California
+  - year: '1979'
+    event: Joins the Redlands Daily Facts
+  - year: '1981'
+    event: Named sports editor
+  - year: '2002'
+    event: Leaves the Daily Facts
+  - year: '2006'
+    event: 'A Citrus Test: Football in Black and White, a novel'
+  - year: '2026'
+    event: A Road to Redlands
+link: https://redlandsconnection.wordpress.com/about-the-author/
