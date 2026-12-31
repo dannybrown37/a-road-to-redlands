@@ -86,6 +86,34 @@ content:
         label: ISBN-13
         type: string
         required: true
+      - name: stores
+        label: Bookstores that sell it
+        description: Shown under the Amazon button. You can remove them all.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name}'
+        fields:
+          - name: name
+            label: Store name
+            type: string
+            required: true
+            options:
+              maxlength: 60
+          - name: city
+            label: City
+            description: You can leave this empty.
+            type: string
+            options:
+              maxlength: 40
+          - name: link
+            label: Link to the store
+            description: You can leave this empty.
+            type: string
+            pattern:
+              regex: '^$|^(https?://)?[^\s/@:]+\.[^\s/@:]+(/\S*)?$'
+              message: 'Use a web address, such as www.example.com/story'
 
   - name: trivia
     label: Trivia question

@@ -29,6 +29,7 @@ const book = defineCollection({
       published: z.coerce.date(),
       publisher: text,
       isbn: requiredText,
+      stores: z.preprocess((value) => value ?? [], z.array(z.object({ name: requiredText, city: text, link }))),
     }),
 });
 

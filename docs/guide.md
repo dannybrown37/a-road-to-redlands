@@ -10,15 +10,15 @@ Your site is at <https://dannybrown37.github.io/a-road-to-redlands/>. You change
 
 On the side you will see the parts of the page:
 
-| In the editor         | On the site                                          |
-| --------------------- | ---------------------------------------------------- |
-| **Book and buy link** | The cover, the Amazon buttons, and the book details  |
-| **Trivia question**   | The question at the top, with its answer upside down |
-| **About the book**    | The description, and the words from the back cover   |
-| **Connections**       | The sixteen names that lead to Redlands              |
-| **From the blog**     | The big quote                                        |
-| **About the author**  | Your photo, your story and your dates                |
-| **Pictures**          | Every picture on the site                            |
+| In the editor         | On the site                                                         |
+| --------------------- | ------------------------------------------------------------------- |
+| **Book and buy link** | The cover, the Amazon buttons, the bookstores, and the book details |
+| **Trivia question**   | The question at the top, with its answer upside down                |
+| **About the book**    | The description, and the words from the back cover                  |
+| **Connections**       | The sixteen names that lead to Redlands                             |
+| **From the blog**     | The big quote                                                       |
+| **About the author**  | Your photo, your story and your dates                               |
+| **Pictures**          | Every picture on the site                                           |
 
 ## Change something
 
@@ -39,6 +39,12 @@ The editor may show a **Draft** badge. It means you have changes you have not sa
 4. Choose **Save**.
 
 There must always be sixteen. The first eight are on the left of the page, and the other eight are on the right.
+
+## Add or remove a bookstore
+
+1. Open **Book and buy link**, then find **Bookstores that sell it**.
+2. Add a store with its **Store name**, **City** and **Link to the store**, or remove one.
+3. Choose **Save**.
 
 ## Change a picture
 

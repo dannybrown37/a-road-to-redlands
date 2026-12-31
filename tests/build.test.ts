@@ -54,7 +54,7 @@ const entriesOf = (data: Data): Data[] => data['entries'] as Data[];
 describe('a build from the editor', { concurrency: true }, () => {
   test('works with every optional field empty', async () => {
     const html = await buildHome({
-      book: () => ({ size: '', publisher: null }),
+      book: () => ({ size: '', publisher: null, stores: null }),
       trivia: (data) => ({ ...data, story: '', source: null }),
       connections: (data) => ({
         ...data,
@@ -66,7 +66,7 @@ describe('a build from the editor', { concurrency: true }, () => {
     });
     assert.match(html, /Tiger Woods/);
     assert.doesNotMatch(html, /Trim|Publisher|undefined|null/);
-    assert.doesNotMatch(html, /href=""|a-tiger-invitation|about-the-author/);
+    assert.doesNotMatch(html, /href=""|Also sold at|a-tiger-invitation|about-the-author/);
   });
 
   test('escapes markup and drops an unsafe link', async () => {
@@ -77,6 +77,21 @@ describe('a build from the editor', { concurrency: true }, () => {
     assert.doesNotMatch(html, /<b>One|javascript:/);
     assert.match(html, /&lt;b&gt;One/);
     assert.match(html, /<p[^>]*>Two<\/p>/);
+  });
+
+  test('links each store, and still names one whose link is missing or unsafe', async () => {
+    const html = await buildHome({
+      book: () => ({
+        stores: [
+          { name: 'First Books', city: 'Salt Lake City', link: 'www.example.com/first' },
+          { name: 'Second Books', city: '', link: 'javascript:alert(1)' },
+        ],
+      }),
+    });
+    assert.match(html, /Also sold at/);
+    assert.match(html, /<a [^>]*href="https:\/\/www\.example\.com\/first"[^>]*>\s*First Books/);
+    assert.match(html, /Second Books/);
+    assert.doesNotMatch(html, /javascript:|undefined/);
   });
 
   test('stops when the bracket does not have 16 connections', async () => {
