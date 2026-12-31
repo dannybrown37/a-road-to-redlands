@@ -28,8 +28,9 @@ flowchart LR
 
 - `.pages.yml` is the form the author sees. `src/content.config.ts` checks the same fields at build time. Change both
   together: a save in the editor deletes any field that `.pages.yml` does not list.
-- **Every statement needs a source**: the Amazon listing, the back cover, or
-  [the author's blog](https://redlandsconnection.wordpress.com/). Don't add quotes, reviews or facts without one.
+- **Every statement needs a source**: the Amazon listing, the back cover,
+  [the author's blog](https://redlandsconnection.wordpress.com/), or the author directly.
+  Don't add quotes, reviews or facts without one.
 - **Connections**: the bracket holds exactly 16, eight a side. The build fails on any other number. The lines are drawn by
   `src/lib/bracket.ts`.
 - **Not in the editor**: the title and author name (`src/lib/site.ts`), and small labels (`src/components/`).

@@ -21,6 +21,19 @@ const details = [
     <a class="button" href={book.buyLink}>
       Buy on Amazon
     </a>
+    {book.stores.length > 0 && (
+      <div class="stores">
+        <h3 id="stores-heading">Also sold at</h3>
+        <ul aria-labelledby="stores-heading">
+          {book.stores.map(({ name, city, link }) => (
+            <li>
+              {link ? <a href={link}>{name}</a> : <span>{name}</span>}
+              {city && <span class="city">{city}</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
   </div>
   <dl>
     {details.map(({ label, value }) => (
@@ -63,6 +76,32 @@ const details = [
   .button:hover {
     background: var(--ink);
     color: var(--paper);
+  }
+
+  .stores {
+    margin-top: var(--space-5);
+    font: 700 1.375rem / 1.2 var(--font-display);
+  }
+
+  h3 {
+    margin-bottom: var(--space-2);
+    font: 500 1.125rem / 1.3 var(--font-display);
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-3);
+    align-items: baseline;
+  }
+
+  li > :first-child {
+    padding-block: 0.55rem;
+  }
+
+  .city {
+    font-size: 1.125rem;
+    font-weight: 500;
   }
 
   @media (max-width: 52rem) {

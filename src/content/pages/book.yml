@@ -10,3 +10,10 @@ size: 6 x 9 in
 published: '2026-09-04'
 publisher: Independently published
 isbn: 979-8171952280
+stores:
+  - name: The King’s English Bookshop
+    city: Salt Lake City
+    link: https://www.kingsenglish.com/
+  - name: Marissa’s Books & Gifts
+    city: Salt Lake City
+    link: https://marissasbooks.com/
